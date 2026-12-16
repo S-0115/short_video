@@ -118,7 +118,7 @@ def get_args(rest_args):
                         default=20, help='clamp param')
     parser.add_argument('--epsilon_decay_steps', type=int,
                         default=1500, help='clamp param')
-    parser.add_argument('--dqn_gamma', type=int,
+    parser.add_argument('--dqn_gamma', type=float,
                         default=0.95, help='clamp param')
 
     # SAC specific

@@ -60,7 +60,7 @@ class A2C:
         policy_storage.before_update(self.actor_critic)
 
 
-        for i in range(4):
+        for i in range(1):
             data_generator = policy_storage.feed_forward_generator(advantages, 1)
             for sample in data_generator:
 

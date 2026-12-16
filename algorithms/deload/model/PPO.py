@@ -178,9 +178,9 @@ class Policy(nn.Module):
                 ratios = torch.exp(
                     a_logprob_n_now.squeeze(-1) - a_logprob_n_batch)  # ratios_bm.shape=(mini_batch_size, episode_limit, N)
 
-                surr1 = ratios
-                surr2 = torch.clamp(ratios, 1 - self.epsilon, 1 + self.epsilon)
-                action_loss = -torch.min(surr1, surr2) * adv[index]
+                surr1 = ratios * adv[index]
+                surr2 = torch.clamp(ratios, 1 - self.epsilon, 1 + self.epsilon) * adv[index]
+                action_loss = -torch.min(surr1, surr2)
 
                 actor_loss = action_loss.mean()
 

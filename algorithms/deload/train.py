@@ -11,7 +11,7 @@ from model.PPO import Policy
 import argparse
 import random
 import numpy as np
-import multiprocess as mp
+import multiprocessing as mp
 
 parser = argparse.ArgumentParser("Hyperparameters Setting for MAPPO")
 parser.add_argument("--N", type=int, default=int(8), help=" number of agent")
@@ -241,7 +241,16 @@ def store_work_agent_data(replay_buffer, s_batchs, raw_a_batchs, r_batchs, v_bat
 
     print('data restore, ', replay_buffer.episode_num)
 
+def set_seed(seed):
+    random.seed(seed)
+    np.random.seed(seed)
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
+
+
 def central_agent(net_params_queues, exp_queues, args):
+    set_seed(42)
 
     assert len(net_params_queues) == NUM_AGENTS
     assert len(exp_queues) == NUM_AGENTS
@@ -314,6 +323,7 @@ def central_agent(net_params_queues, exp_queues, args):
 
 
 def work_agent(idx_agent, all_cooked_time, all_cooked_bw, net_params_queue, exp_queue, args):
+    set_seed(42 + idx_agent)
     TrainedOptimal = load_trainedOptimal()
     with torch.no_grad():
         # Initial the a3c

@@ -1295,7 +1295,7 @@ class MixedLearner:
                                            map_location=self.device, weights_only=False)
             self.policy.target_critic_1 = torch.load(os.path.join(self.args.model_path, 'target_critic1_' + epoch + '.pt'),
                                            map_location=self.device, weights_only=False)
-            self.policy.target_critic2_ = torch.load(os.path.join(self.args.model_path, 'target_critic2_' + epoch + '.pt'),
+            self.policy.target_critic_2 = torch.load(os.path.join(self.args.model_path, 'target_critic2_' + epoch + '.pt'),
                                            map_location=self.device, weights_only=False)
 
         self.vae.encoder = torch.load(os.path.join(self.args.model_path, 'encoder' + epoch + '.pt'),
