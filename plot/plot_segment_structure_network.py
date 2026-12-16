@@ -1,4 +1,9 @@
 import math
+import os
+import sys
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, BASE_DIR)
 
 import numpy as np
 import pandas as pd
@@ -122,7 +127,7 @@ axvline_axs = [
     [63,99,126,161,203,240,254,322]
 ]
 for trace_id in trace_id2figs:
-    trace_file = './algorithms/data/network_traces/sampled_traces_for_test/' + str(trace_id)
+    trace_file = os.path.join(BASE_DIR, 'algorithms', 'data', 'network_traces', 'sampled_traces_for_test', str(trace_id))
     bw_time, bw = load_trace(trace_file)
 
     t_len = 400

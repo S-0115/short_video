@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.manifold import TSNE
@@ -19,6 +21,9 @@ plt.rcParams.update({
 
 plt.rcParams['font.sans-serif'] = ['SimHei']
 plt.rcParams['axes.unicode_minus'] = False
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CT_DATA_DIR = os.path.join(BASE_DIR, 'algorithms', 'secbad', 'logs', 'secbad_test', 'logs_short_video_env', 'dataset', 'user_0')
 
 
 # --- 模拟数据准备 (请替换为你实验中提取的真实数据) ---
@@ -56,15 +61,15 @@ def load_ct(data_path, stime, num_sample):
 # data_path = './algorithms/secbad/logs/data_fo_exp4/time_latent'
 stime = 300
 
-data_path = './algorithms/secbad/logs/secbad_test/logs_short_video_env/dataset/user_0/trace_5_'
+data_path = os.path.join(CT_DATA_DIR, 'trace_5_')
 ct_bw0 = load_ct(data_path, stime=stime, num_sample=num_samples)
 # print(ct_short.shape)
 
-data_path = './algorithms/secbad/logs/secbad_test/logs_short_video_env/dataset/user_0/trace_9_'
+data_path = os.path.join(CT_DATA_DIR, 'trace_9_')
 ct_bw1 = load_ct(data_path, stime=stime, num_sample=num_samples)
 # print(ct_long.shape)
 
-data_path = './algorithms/secbad/logs/secbad_test/logs_short_video_env/dataset/user_0/trace_2_'
+data_path = os.path.join(CT_DATA_DIR, 'trace_2_')
 ct_bw2 = load_ct(data_path, stime=stime, num_sample=num_samples)
 
 # 合并数据

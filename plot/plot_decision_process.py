@@ -1,4 +1,8 @@
 import os
+import sys
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, BASE_DIR)
 
 import matplotlib.pyplot as plt
 import numpy as np
@@ -296,21 +300,14 @@ def plot_res(time, play_video_id, download_video_id, bit_rate, sleep_time, delay
 
 user_id = 0
 dataset = 'dataset'
-log_dir = './algorithms/dashlet/logs/'
+log_dir = os.path.join(BASE_DIR, 'algorithms', 'pdas', 'logs')
 
 network_dataset = 'sampled_traces_for_test'
-# 4 5(2986) 11 12 29 35
-# ['16', '24', '37', '30', '41', '29', '3', '40', '36', '5',
-# '17', '11', '2', '32', '10', '33', '42', '43', '4', '44',
-# '38', '19', '34', '27', '28', '35', '12', '7', '0', '18',
-# '14', '1', '21', '39', '22', '13', '31', '15', '6', '9',
-# '26', '8', '23', '20', '25']
-
 
 # network trace id 35 stime 2954
 network_trace_id = 35
 # 27 2960
-data_path = log_dir + dataset + '/user_' + str(user_id) + '/' + network_dataset + '_' + str(network_trace_id)
+data_path = os.path.join(log_dir, dataset, 'user_' + str(user_id), network_dataset + '_' + str(network_trace_id))
 # data_path = log_dir + dataset + '/user_' + str(user_id) + '/' + 'trace_for_exp3_14'
 time, play_video_id, download_video_id, bit_rate, sleep_time, delay, rebuf, swipe, buffer, throughput = load_data(data_path)
 
@@ -319,7 +316,7 @@ stime = 2956
 time, play_video_id, download_video_id, bit_rate, sleep_time, delay, rebuf, swipe, buffer, throughput = cut_data_by_time(time, play_video_id, download_video_id, bit_rate,
                                                                                       sleep_time, delay, rebuf, swipe, buffer, throughput, stime=stime, time_len=80)
 
-network_path = './algorithms/data/network_traces/' + network_dataset + '/' + str(network_trace_id)
+network_path = os.path.join(BASE_DIR, 'algorithms', 'data', 'network_traces', network_dataset, str(network_trace_id))
 time_throughput, real_throughput = load_network_trace(network_path)
 
 time_throughput = np.array(time_throughput)[stime: stime + 100]

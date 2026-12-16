@@ -1,3 +1,5 @@
+import os
+
 import numpy as np
 import matplotlib.pyplot as plt
 from sklearn.manifold import TSNE
@@ -19,6 +21,8 @@ plt.rcParams.update({
 
 plt.rcParams['font.sans-serif'] = ['SimHei']
 plt.rcParams['axes.unicode_minus'] = False
+
+BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
 # --- 模拟数据准备 (请替换为你实验中提取的真实数据) ---
 # 假设 ct 维度是 64
@@ -52,7 +56,7 @@ def load_ct(data_path, stime, num_sample):
     print(f"select latent between to {time[start_idx + num_sample] / 1000. - 147}")
     return latent
 
-data_path = './algorithms/secbad/logs/data_for_exp3_2/trace_0_'
+data_path = os.path.join(BASE_DIR, 'algorithms', 'secbad', 'logs', 'data_for_exp3_2', 'trace_0_')
 # data_path = './algorithms/secbad/logs/secbad_test/logs_short_video_env/dataset/user_0/trace_0_'
 ct_short = load_ct(data_path, stime=150, num_sample=num_samples)
 # print(ct_short.shape)
