@@ -20,12 +20,12 @@ The repository is organized as follows:
 
 ```text
 short_video/
-│
-├── config_algorithm.py
-├── requirements.txt
 ├── README.md
+├── requirements.txt
+├── config_algorithm.py
 │
 ├── simulator/
+│   ├── __init__.py
 │   ├── controller.py
 │   ├── mpc_module.py
 │   ├── network_module.py
@@ -33,69 +33,79 @@ short_video/
 │   ├── user_module.py
 │   └── video_player.py
 │
-└── algorithms/
-    │
-    ├── PBR_ARD/
-    │   ├── simulator_ARD/
-    │   ├── config_algorithm.py
-    │   ├── solution_ard.py
-    │   ├── run_ard.py
-    │   └── test_one_dataset_ard.py
-    │
-    ├── dashlet/
-    │   ├── MPC_balanced.txt
-    │   ├── solution_dashlet.py
-    │   ├── run_dashlet.py
-    │   └── test_one_dataset_dashlet.py
-    │
-    ├── deload/
-    │   ├── model/
-    │   ├── simulator_deload/
-    │   ├── Weibull.py
-    │   ├── config_algorithm.py
-    │   ├── exp_buffer.py
-    │   ├── train.py
-    │   ├── solution_deload.py
-    │   ├── run_deload.py
-    │   └── test_one_dataset_deload.py
-    │
-    ├── incendio/
-    │   ├── Incendio_model.py
-    │   ├── exp_dataset.py
-    │   ├── replay_buffer.py
-    │   ├── train_IL.py
-    │   ├── train_RL.py
-    │   ├── solution_Incendio.py
-    │   ├── run_incendio.py
-    │   └── test_one_dataset_incendio.py
-    │
-    ├── pdas/
-    │   ├── MPC_balanced.txt
-    │   ├── Training.py
-    │   ├── solution_pdas.py
-    │   ├── run_pdas.py
-    │   └── test_one_dataset_pdas.py
-    │
-    ├── secbad/
-    │   ├── algorithms/
-    │   ├── config/
-    │   ├── environments/
-    │   ├── models/
-    │   ├── utils/
-    │   ├── main.py
-    │   ├── mixed_learner.py
-    │   ├── vae.py
-    │   └── test_one_dataset_secbad.py
-    │
-    ├── data/
-    │   ├── generate_dataset_2s.py
-    │   ├── sample_user_by_KuaiRand_view_time.py
-    │   └── network_traces/
-    │       └── sample_network_traces.py
-    │
-    ├── analyze_network.ipynb
-    ├── get_video_duration_video_ret.ipynb
-    └── plot_mesurement_study.ipynb
+├── algorithms/
+│   ├── PBR_ARD/
+│   │   ├── simulator_ARD/
+│   │   ├── config_algorithm.py
+│   │   ├── solution_ard.py
+│   │   ├── run_ard.py
+│   │   └── test_one_dataset_ard.py
+│   │
+│   ├── dashlet/
+│   │   ├── MPC_balanced.txt
+│   │   ├── solution_dashlet.py
+│   │   ├── run_dashlet.py
+│   │   └── test_one_dataset_dashlet.py
+│   │
+│   ├── deload/
+│   │   ├── model/
+│   │   ├── simulator_deload/
+│   │   ├── Weibull.py
+│   │   ├── config_algorithm.py
+│   │   ├── exp_buffer.py
+│   │   ├── train.py
+│   │   ├── solution_deload.py
+│   │   ├── run_deload.py
+│   │   └── test_one_dataset_deload.py
+│   │
+│   ├── incendio/
+│   │   ├── Incendio_model.py
+│   │   ├── exp_dataset.py
+│   │   ├── replay_buffer.py
+│   │   ├── train_IL.py
+│   │   ├── train_RL.py
+│   │   ├── utils.py
+│   │   ├── solution_Incendio.py
+│   │   ├── run_incendio.py
+│   │   └── test_one_dataset_incendio.py
+│   │
+│   ├── pdas/
+│   │   ├── MPC_balanced.txt
+│   │   ├── Training.py
+│   │   ├── solution_pdas.py
+│   │   ├── run_pdas.py
+│   │   └── test_one_dataset_pdas.py
+│   │
+│   ├── secbad/
+│   │   ├── algorithms/
+│   │   ├── config/
+│   │   ├── environments/
+│   │   ├── models/
+│   │   ├── utils/
+│   │   ├── main.py
+│   │   ├── mixed_learner.py
+│   │   ├── vae.py
+│   │   └── test_one_dataset_secbad.py
+│   │
+│   ├── data/
+│   │   ├── generate_dataset_2s.py
+│   │   ├── sample_user_by_KuaiRand_view_time.py
+│   │   └── network_traces/
+│   │       └── sample_network_traces.py
+│   │
+│   └── get_video_duration_video_ret.ipynb
+│
+└── plot/
+    ├── plot_decision_process.py
+    ├── plot_decision_process.svg
+    ├── plot_experient_result.ipynb
+    ├── plot_mesurement_study.ipynb
+    ├── plot_network_cluster.py
+    ├── plot_network_cluster.svg
+    ├── plot_segment_structure_network.py
+    ├── plot_segment_structure_network.svg
+    ├── plot_view_type_cluster.py
+    └── plot_view_type_cluster.svg
 ```
 
 ---
@@ -310,10 +320,19 @@ The bitrate levels and QoE-related parameters are defined in `config_algorithm.p
 
 The repository contains Jupyter notebooks and auxiliary scripts for analyzing the prepared data and experimental results.
 
+## Plotting
+
+The `plot/` directory contains notebooks and scripts for generating figures from the measurement data and experimental results:
+
+- `plot/plot_mesurement_study.ipynb`: Visualization for the measurement study.
+- `plot/plot_experient_result.ipynb`: Visualization of experimental results.
+- `plot/plot_decision_process.py`: Plots the bitrate decision process.
+- `plot/plot_network_cluster.py`: Clusters and visualizes network traces.
+- `plot/plot_segment_structure_network.py`: Visualizes throughput and segment structure of network traces.
+- `plot/plot_view_type_cluster.py`: Clusters and visualizes viewing types.
+
 ## Measurement Analysis
 
-- `algorithms/plot_mesurement_study.ipynb`: Visualization for the measurement study.
-- `algorithms/analyze_network.ipynb`: Analysis of network traces.
 - `algorithms/get_video_duration_video_ret.ipynb`: Analysis of video duration and viewing behavior.
 
 ---

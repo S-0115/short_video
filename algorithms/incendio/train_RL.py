@@ -310,6 +310,8 @@ def central_agent(net_params_queues, exp_queues, args):
             # 抽样，更新
             # torch.autograd.set_detect_anomaly(True)
             trainer_rl.train(epoch, replay_buffer)
+            if entropy_decay:
+                trainer_rl.entropy_decay()
             # 更新完毕，清楚缓冲
             replay_buffer.reset_buffer()
             if epoch % MODEL_SAVE_INTERVAL == 0 and epoch > args.critic_pretrain_epoch:
@@ -326,9 +328,6 @@ def central_agent(net_params_queues, exp_queues, args):
 
                 run_with_timeout(test_model, 600, epoch, BM_MODEL_SAVE_PATH, BA_MODEL_SAVE_PATH)
 
-                if entropy_decay:
-                    trainer_rl.entropy_decay()
-
             # 分发模型参数
             bm_actor_net_params, ba_actor_net_params, critic_net_params = trainer_rl.get_network_params()
             for i in range(NUM_AGENTS):
@@ -341,7 +340,7 @@ def central_agent(net_params_queues, exp_queues, args):
 
 
 def work_agent(agent_id, all_cooked_time, all_cooked_bw, net_params_queue, exp_queue, args):
-    set_seed()
+    set_seed(42 + agent_id)
     with torch.no_grad():
         bm_actor = BM_Actor()
         ba_actor = BA_Actor()
@@ -652,8 +651,7 @@ def get_smooth(net_env, last_chunk_bitrate, download_video_id, chunk_id, quality
         last_bitrate = net_env.players[download_video_id - net_env.get_start_video_id()].get_downloaded_bitrate()[chunk_id - 1]
     return abs(quality - VIDEO_BIT_RATE[last_bitrate])
 
-def set_seed():
-    seed = 42
+def set_seed(seed=42):
     random.seed(seed)
     torch.manual_seed(seed)
     torch.random.manual_seed(seed)
@@ -678,7 +676,7 @@ def main(args):
     work_agents = []
     for i in range(NUM_AGENTS):
         work_agents.append(mp.Process(target=work_agent,
-                                      args=(i % 5, all_cooked_time, all_cooked_bw, net_params_queues[i], exp_queues[i], args)))
+                                      args=(i, all_cooked_time, all_cooked_bw, net_params_queues[i], exp_queues[i], args)))
     for i in range(NUM_AGENTS):
         work_agents[i].start()
     # wait unit training is done

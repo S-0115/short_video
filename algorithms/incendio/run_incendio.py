@@ -237,6 +237,7 @@ def test_all_traces(trace, user_sample_id, BM_MODEL_SAVE_PATH, BA_MODEL_SAVE_PAT
     avg_0 = np.zeros(5)
     avg_1 = np.zeros(5)
     avg_all = np.zeros(5)
+    S_all = 0
 
     # 网络轨迹
     cooked_trace_folder = '../data/network_traces/' + trace + '/'
@@ -251,12 +252,12 @@ def test_all_traces(trace, user_sample_id, BM_MODEL_SAVE_PATH, BA_MODEL_SAVE_PAT
         for line in f:
             swipe_trace_user_i.append(float(line))
     ALL_VIDEO_NUM = len(swipe_trace_user_i)
-    # record the last chunk(which will be played) of each video to aid the calculation of smoothness
-    last_chunk_bitrate = [-1] * ALL_VIDEO_NUM
     # print(seeds)
     global log_file
     cooked_files = os.listdir(cooked_trace_folder)
     for i in range(len(all_cooked_time)):
+        # record the last chunk(which will be played) of each video to aid the calculation of smoothness
+        last_chunk_bitrate = [-1] * ALL_VIDEO_NUM
         LOG_FILE = LOG_DIR + str(args.trace) + '_' + str(cooked_files[i])
         log_file = open(LOG_FILE, 'w')
 

@@ -340,9 +340,10 @@ class Trainer_RL:
 
 				# print(f'ratios_bm min :{ratios_bm.min().item()}, ratios_bm max {ratios_bm.max().item()}')
 
-				surr1_bm = ratios_bm
-				surr2_bm = torch.clamp(ratios_bm, 1 - self.epsilon, 1 + self.epsilon)
-				bm_actor_loss = (-torch.min(surr1_bm, surr2_bm) * adv[index]).mean() - self.entropy_coef * dist_entropy_bm.mean()
+				adv_bm = adv[index]
+				surr1_bm = ratios_bm * adv_bm
+				surr2_bm = torch.clamp(ratios_bm, 1 - self.epsilon, 1 + self.epsilon) * adv_bm
+				bm_actor_loss = -torch.min(surr1_bm, surr2_bm).mean() - self.entropy_coef * dist_entropy_bm.mean()
 
 				print(f'bm loss: {bm_actor_loss} , entropy: {dist_entropy_bm.mean()}')
 				# print(surr1_bm)
@@ -365,9 +366,11 @@ class Trainer_RL:
 				# ratios_ba = torch.clamp(ratios_ba, max=5.0)
 				# print(f'ratios_ba min :{ratios_bm.min().item()}, ratios_ba max {ratios_bm.max().item()}')
 
-				surr1_ba = ratios_ba
-				surr2_ba = torch.clamp(ratios_ba, 1 - self.epsilon, 1 + self.epsilon)
-				ba_actor_loss = (-torch.min(surr1_ba, surr2_ba) * adv[index] * ba_masks_batch).sum() / ba_masks_batch.sum() - self.entropy_coef * dist_entropy_ba.mean()
+				adv_ba = adv[index]
+				surr1_ba = ratios_ba * adv_ba
+				surr2_ba = torch.clamp(ratios_ba, 1 - self.epsilon, 1 + self.epsilon) * adv_ba
+				ba_mask_sum = ba_masks_batch.sum().clamp(min=1.0)
+				ba_actor_loss = (-torch.min(surr1_ba, surr2_ba) * ba_masks_batch).sum() / ba_mask_sum - self.entropy_coef * (dist_entropy_ba * ba_masks_batch).sum() / ba_mask_sum
 				# ba_actor_loss = ((-torch.min(surr1_ba, surr2_ba) * adv[index] * ba_masks_batch).sum() / ba_masks_batch.sum()
 				# 				 - self.entropy_coef * (dist_entropy_ba * ba_masks_batch).sum() / ba_masks_batch.sum())
 
