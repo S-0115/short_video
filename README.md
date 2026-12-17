@@ -247,7 +247,7 @@ The `algorithms/data/` directory contains scripts for preparing user-behavior da
 
 ## External User-Behavior Data
 
-The user-behavior processing code uses data derived from **KuaiRand-27K**.
+The user-behavior processing code uses data derived from **KuaiRand-27K**: [https://github.com/chongminggao/KuaiRand](https://github.com/chongminggao/KuaiRand).
 
 `get_video_duration_video_ret.ipynb` samples user playback durations from KuaiRand-27K.
 
@@ -289,7 +289,7 @@ python sample_user_by_KuaiRand_view_time.py 12 0
 
 ## Network Trace Preparation
 
-`algorithms/data/network_traces/sample_network_traces.py` contains code for processing and sampling the source 4G network trace:
+`algorithms/data/network_traces/sample_network_traces.py` contains code for processing and sampling the source 4G network trace, available at: [https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace](https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace).
 
 ```text
 NewFile-HighDensity-4G.txt
@@ -381,8 +381,8 @@ The repository does **not** contain all data and model files required to reprodu
 
 In particular, the following resources are referenced by the code but are not included in the repository:
 
-- KuaiRand-27K source data, expected at `algorithms/data/KuaiRand-27K/` (used by `algorithms/get_video_duration_video_ret.ipynb`, which reads `data/KuaiRand-27K/log_standard_4_08_to_4_21_27k_part1.csv` and `part2.csv` when run from `algorithms/`).
-- The original `NewFile-HighDensity-4G.txt` network trace, expected at `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (used by `plot/plot_mesurement_study.ipynb`).
+- KuaiRand-27K source data ([https://github.com/chongminggao/KuaiRand](https://github.com/chongminggao/KuaiRand)), expected at `algorithms/data/KuaiRand-27K/` (used by `algorithms/get_video_duration_video_ret.ipynb`, which reads `data/KuaiRand-27K/log_standard_4_08_to_4_21_27k_part1.csv` and `part2.csv` when run from `algorithms/`).
+- The original `NewFile-HighDensity-4G.txt` network trace ([https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace](https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace)), expected at `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (used by `plot/plot_mesurement_study.ipynb`).
 - `algorithms/data/playback.txt` and `algorithms/data/download.txt` (used by `plot/plot_mesurement_study.ipynb`).
 
 Prepare these resources according to the paths expected by the corresponding scripts before running the experiments.
