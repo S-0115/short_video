@@ -354,10 +354,6 @@ The simulator and algorithm implementations use several streaming-related metric
 - **Average video quality / bitrate**
 - **Quality variation**
 - **Rebuffering**
-- **Bandwidth usage**
-- **Bandwidth waste**
-- **Viewing duration**
-- **Downloaded and viewed video chunks**
 
 The bitrate levels and QoE-related parameters are defined in `config_algorithm.py`.
 
@@ -388,21 +384,6 @@ python plot_decision_process.py
 ```
 
 Generated `.svg` files are written to the current working directory. The notebooks expect the **repository root** as the working directory, because they read paths such as `./algorithms/data/...`.
-
-### Data Dependencies
-
-Plotting data files are stored under `plot/plot_data/`, organized by plotting script. See `plot/plot_data/README.md` for the mapping between each file and its original location.
-
-| Plotting code | Required data files | Status |
-|---|---|---|
-| `plot/plot_decision_process.py` | `plot/plot_data/plot_decision_process/sampled_traces_for_test_35`, `plot/plot_data/plot_decision_process/35` | Included |
-| `plot/plot_network_cluster.py` | `plot/plot_data/plot_network_cluster/trace_5_`, `trace_9_`, `trace_2_` | Included |
-| `plot/plot_view_type_cluster.py` | `plot/plot_data/plot_view_type_cluster/trace_0_` | Included |
-| `plot/plot_segment_structure_network.py` | `plot/plot_data/plot_segment_structure_network/17`, `24` | Included |
-| `plot/plot_experient_result.ipynb` | None (data embedded in the notebook) | N/A |
-| `plot/plot_mesurement_study.ipynb` | `plot/plot_data/plot_mesurement_study/play_time_in_s`, `play_percentage` (included); `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (kept at its original path, not committed); `algorithms/data/playback.txt`, `algorithms/data/download.txt` (not included) | Partially missing |
-
-`plot/plot_data/plot_mesurement_study/play_time_in_s` and `play_percentage` are measurement-study data files stored under `plot/plot_data/`.
 
 ## Measurement Analysis
 
@@ -441,8 +422,6 @@ In particular, the following resources are referenced by the code but are not in
 - KuaiRand-27K source data ([https://github.com/chongminggao/KuaiRand](https://github.com/chongminggao/KuaiRand)), expected at `algorithms/data/KuaiRand-27K/` (used by `algorithms/data/get_video_duration_video_ret.ipynb`, which reads `KuaiRand-27K/log_standard_4_08_to_4_21_27k_part1.csv` and `part2.csv` when run from `algorithms/data/`).
 - The original `NewFile-HighDensity-4G.txt` network trace ([https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace](https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace)), expected at `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (used by `plot/plot_mesurement_study.ipynb`; this large file is kept locally at its original path and is not committed to GitHub).
 - `algorithms/data/playback.txt` and `algorithms/data/download.txt` (used by `plot/plot_mesurement_study.ipynb`).
-
-Generated test/training datasets (`dataset_2s_train/`, `dataset_2s_test/`, `random_sampled_video/`, `sampled_traces_for_train/`, `sampled_traces_for_test/`), experience pools, trained models and virtual-environment files are ignored by `.gitignore` and are intended to be generated or kept locally.
 
 Prepare these resources according to the paths expected by the corresponding scripts before running the experiments.
 
