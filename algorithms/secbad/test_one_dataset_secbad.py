@@ -1,7 +1,14 @@
 import argparse
 import json
+import os
+import sys
 import time
 import warnings
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
+
 import numpy as np
 import torch
 from environments.short_video_streaming.short_video import short_video_env
@@ -28,8 +35,7 @@ def main():
     args.results_log_dir = './logs/secbad_test'
     args.train = train
 
-    # args.dataset_path_test = '../data/dataset_2s_test/'
-    args.dataset_path_test = '../data/dataset/'
+    args.dataset_path_test = '../data/dataset_2s_test/'
     # args.dataset_path_test = '../data/dataset_2s_train/'
     # args.dataset_path_test = '../data/dataset_state/'
     # args.dataset_path_test = '../data/sub_datasets/1_subdataset/'
@@ -53,7 +59,7 @@ def main():
 
         args.seed = seed
         args.action_space = None
-        args.device = 'cuda:1'
+        args.device = 'cuda:1' if torch.cuda.is_available() else 'cpu'
 
         learner = MixedLearner(args)
 

@@ -1,7 +1,7 @@
 import os
 import time
 
-dataset_dir = '../data/dataset'
+dataset_dir = '../data/dataset_2s_test'
 # dataset_dir = '../data/dataset_2s_test'
 # dataset_dir = '../data/dataset_2s_train'
 # dataset_dir = '../data/sub_datasets/0_subdataset'

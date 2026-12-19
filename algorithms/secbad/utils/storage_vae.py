@@ -192,7 +192,7 @@ class RolloutStorageVAE(object):
     def get_batch(self, batchsize=5, replace=False):
         # TODO: check if we can get rid of num_enc_len and num_rollouts (call it batchsize instead)
 
-        batchsize = min(self.buffer_len, batchsize)
+        batchsize = min(self.buffer_len - 1, batchsize)
         # print(batchsize, self.buffer_len)
         # select the indices for the processes from which we pick
         rollout_indices = np.random.choice(
@@ -224,7 +224,7 @@ class RolloutStorageVAE(object):
     def get_batch_dqn(self, batchsize=5, replace=False):
         # TODO: check if we can get rid of num_enc_len and num_rollouts (call it batchsize instead)
 
-        batchsize = min(self.buffer_len, batchsize)
+        batchsize = min(self.buffer_len - 1, batchsize)
         # print(batchsize, self.buffer_len)
         # select the indices for the processes from which we pick
         rollout_indices = np.random.choice(

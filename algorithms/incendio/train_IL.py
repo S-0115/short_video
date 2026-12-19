@@ -1,3 +1,4 @@
+import sys
 import json
 import os
 
@@ -9,7 +10,6 @@ from Incendio_model import BA_Actor, BM_Actor, Critic,Trainer_IL
 
 from utils import custom_collate_fn_BA, custom_collate_fn_BM
 from exp_dataset import ExperienceDataset
-from run_incendio import test_user_samples
 import multiprocess as mp
 
 learning_rate = 1e-4
@@ -36,8 +36,8 @@ def test_model(epoch):
         dataset_dir = '../data/dataset_2s_test'
         chunklength = 2000.
 
-        os.system(f'python run_incendio.py '
-                  f'--trace sampled_4G '
+        os.system(f'{sys.executable} run_incendio.py '
+                  f'--trace sampled_traces_for_test '
                   f'--dataset_dir {dataset_dir} '
                   f'--epoch {epoch} '
                   f'--chunklength {chunklength} '

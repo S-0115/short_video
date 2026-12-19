@@ -4,3 +4,7 @@ gym==0.26
 matplotlib
 tensorboard==2.14.0
 scipy==1.10.1
+multiprocess==0.70.18
+pandas==2.0.3
+scikit-learn==1.3.2
+ipython==8.12.3

@@ -90,10 +90,9 @@ short_video/
 │   ├── data/
 │   │   ├── generate_dataset_2s.py
 │   │   ├── sample_user_by_KuaiRand_view_time.py
+│   │   ├── get_video_duration_video_ret.ipynb
 │   │   └── network_traces/
 │   │       └── sample_network_traces.py
-│   │
-│   └── get_video_duration_video_ret.ipynb
 │
 └── plot/
     ├── plot_decision_process.py
@@ -105,7 +104,14 @@ short_video/
     ├── plot_segment_structure_network.py
     ├── plot_segment_structure_network.svg
     ├── plot_view_type_cluster.py
-    └── plot_view_type_cluster.svg
+    ├── plot_view_type_cluster.svg
+    └── plot_data/
+        ├── README.md
+        ├── plot_decision_process/
+        ├── plot_network_cluster/
+        ├── plot_view_type_cluster/
+        ├── plot_segment_structure_network/
+        └── plot_mesurement_study/
 ```
 
 ---
@@ -200,6 +206,30 @@ The implementation includes:
 
 ---
 
+# Training and Evaluation
+
+Activate the virtual environment first, then use the unified training/test data convention described in [Data Preparation](#data-preparation). The main entry points are:
+
+- **PDAS** (`algorithms/pdas/`):
+  - Evaluation: `python test_one_dataset_pdas.py` (or `python run_pdas.py --trace sampled_traces_for_test --dataset_dir ../data/dataset_2s_test --chunklength 2000`);
+  - Training data collection: `Training.py` generates `MPC_balanced.txt` (pre-trained table is already bundled). Set `COLLECT_EXP = True` in `solution_pdas.py` to collect Incendio experience pools while running PDAS.
+- **Dashlet** (`algorithms/dashlet/`):
+  - Evaluation: `python test_one_dataset_dashlet.py`; uses the pre-trained `MPC_balanced.txt` from PDAS.
+- **PBR-ARD** (`algorithms/PBR_ARD/`):
+  - Evaluation: `python test_one_dataset_ard.py`.
+- **DeLoad** (`algorithms/deload/`):
+  - Training: `python train.py --trace sampled_traces_for_train --dataset_dir ../data/dataset_2s_train --chunklength 2000`;
+  - Evaluation: `python test_one_dataset_deload.py` (requires the trained policy checkpoint under `models/`, or run `run_deload.py` with `--epoch`).
+- **Incendio** (`algorithms/incendio/`):
+  - Experience pools: collect PDAS experience on `sampled_traces_for_train` + `dataset_2s_train` with `COLLECT_EXP = True`, then place `exp_pool_25/exp_pool_BM.txt` and `exp_pool_BA.txt` under `algorithms/incendio/`;
+  - Training: `python train_IL.py` then `python train_RL.py --trace sampled_traces_for_train --dataset_dir ../data/dataset_2s_train --chunklength 2000`;
+  - Evaluation: `python test_one_dataset_incendio.py`.
+- **SecBAD / PARA** (`algorithms/secbad/`):
+  - Training: `python main.py` (use `--device cpu` on CPU-only machines; datasets/traces are configured to `dataset_2s_train` and `sampled_traces_for_train`);
+  - Evaluation: `python test_one_dataset_secbad.py` after updating the training log directory/epoch inside the script to match the trained model.
+
+---
+
 # Short-Video Streaming Simulator
 
 The top-level `simulator/` directory contains the main short-video streaming simulation components.
@@ -249,7 +279,7 @@ The `algorithms/data/` directory contains scripts for preparing user-behavior da
 
 The user-behavior processing code uses data derived from **KuaiRand-27K**: [https://github.com/chongminggao/KuaiRand](https://github.com/chongminggao/KuaiRand).
 
-`get_video_duration_video_ret.ipynb` samples user playback durations from KuaiRand-27K.
+`algorithms/data/get_video_duration_video_ret.ipynb` samples user playback durations from KuaiRand-27K.
 
 It generates dataset files under:
 
@@ -265,6 +295,23 @@ random_sampled_video/
 ## Video/User Dataset Preparation
 
 `generate_dataset_2s.py` samples **100 videos** from the input video set and copies the corresponding user-retention, user-switching-probability, and viewing-duration files into a local dataset directory.
+
+### Training/Test Data Convention
+
+All algorithms follow the same convention:
+
+- **Training**: `algorithms/data/dataset_2s_train/` for video/user behavior and `algorithms/data/network_traces/sampled_traces_for_train/` for network traces.
+- **Testing/Evaluation**: `algorithms/data/dataset_2s_test/` for video/user behavior and `algorithms/data/network_traces/sampled_traces_for_test/` for network traces.
+
+Generate the datasets with:
+
+```bash
+cd algorithms/data
+python generate_dataset_2s.py --dataset_dir ./dataset_2s_train/ --seed 77
+python generate_dataset_2s.py --dataset_dir ./dataset_2s_test/ --seed 44
+```
+
+Videos whose viewing durations are all zero (or whose `user_switch_prob` distribution sums to zero) are filtered out during generation.
 
 ---
 
@@ -333,7 +380,7 @@ The `plot/` directory contains notebooks and scripts for generating figures from
 
 ### Running the Plotting Code
 
-The Python scripts resolve data paths relative to the repository root, so they can be run directly from the `plot/` directory:
+The Python scripts resolve data paths relative to their own location under `plot/plot_data/`, so they can be run directly from the `plot/` directory:
 
 ```bash
 cd plot
@@ -344,20 +391,22 @@ Generated `.svg` files are written to the current working directory. The noteboo
 
 ### Data Dependencies
 
+Plotting data files are stored under `plot/plot_data/`, organized by plotting script. See `plot/plot_data/README.md` for the mapping between each file and its original location.
+
 | Plotting code | Required data files | Status |
 |---|---|---|
-| `plot/plot_decision_process.py` | `algorithms/pdas/logs/dataset/user_0/sampled_traces_for_test_35`, `algorithms/data/network_traces/sampled_traces_for_test/35` | Included |
-| `plot/plot_network_cluster.py` | `algorithms/secbad/logs/secbad_test/logs_short_video_env/dataset/user_0/trace_5_`, `trace_9_`, `trace_2_` | Included |
-| `plot/plot_view_type_cluster.py` | `algorithms/secbad/logs/data_for_exp3_2/trace_0_` | Included |
-| `plot/plot_segment_structure_network.py` | `algorithms/data/network_traces/sampled_traces_for_test/17`, `24` | Included |
+| `plot/plot_decision_process.py` | `plot/plot_data/plot_decision_process/sampled_traces_for_test_35`, `plot/plot_data/plot_decision_process/35` | Included |
+| `plot/plot_network_cluster.py` | `plot/plot_data/plot_network_cluster/trace_5_`, `trace_9_`, `trace_2_` | Included |
+| `plot/plot_view_type_cluster.py` | `plot/plot_data/plot_view_type_cluster/trace_0_` | Included |
+| `plot/plot_segment_structure_network.py` | `plot/plot_data/plot_segment_structure_network/17`, `24` | Included |
 | `plot/plot_experient_result.ipynb` | None (data embedded in the notebook) | N/A |
-| `plot/plot_mesurement_study.ipynb` | `algorithms/play_time_in_s`, `algorithms/play_percentage` (included); `algorithms/data/playback.txt`, `algorithms/data/download.txt`, `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (not included) | Partially missing |
+| `plot/plot_mesurement_study.ipynb` | `plot/plot_data/plot_mesurement_study/play_time_in_s`, `play_percentage` (included); `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (kept at its original path, not committed); `algorithms/data/playback.txt`, `algorithms/data/download.txt` (not included) | Partially missing |
 
-`algorithms/play_time_in_s` and `algorithms/play_percentage` are generated by `algorithms/get_video_duration_video_ret.ipynb`.
+`plot/plot_data/plot_mesurement_study/play_time_in_s` and `play_percentage` are measurement-study data files stored under `plot/plot_data/`.
 
 ## Measurement Analysis
 
-- `algorithms/get_video_duration_video_ret.ipynb`: Analysis of video duration and viewing behavior.
+- `algorithms/data/get_video_duration_video_ret.ipynb`: Analysis of video duration and viewing behavior.
 
 ---
 
@@ -365,13 +414,21 @@ Generated `.svg` files are written to the current working directory. The noteboo
 
 ## Requirements
 
-The repository provides the following dependencies in `requirements.txt`:
+The repository provides the required dependencies in `requirements.txt`, including `torch`, `numpy`, `scipy`, `gym`, `matplotlib`, `tensorboard`, `multiprocess`, `pandas`, `scikit-learn`, and `ipython`.
 
-Install them with:
+A virtual environment based on Python 3.8 is recommended (the pinned versions are compatible with Python 3.8):
 
 ```bash
+python -m venv .venv
+# Windows
+.venv\Scripts\activate
+# Linux / macOS
+source .venv/bin/activate
+
 pip install -r requirements.txt
 ```
+
+A local `.venv/` created this way is ignored by git.
 
 ---
 
@@ -381,9 +438,11 @@ The repository does **not** contain all data and model files required to reprodu
 
 In particular, the following resources are referenced by the code but are not included in the repository:
 
-- KuaiRand-27K source data ([https://github.com/chongminggao/KuaiRand](https://github.com/chongminggao/KuaiRand)), expected at `algorithms/data/KuaiRand-27K/` (used by `algorithms/get_video_duration_video_ret.ipynb`, which reads `data/KuaiRand-27K/log_standard_4_08_to_4_21_27k_part1.csv` and `part2.csv` when run from `algorithms/`).
-- The original `NewFile-HighDensity-4G.txt` network trace ([https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace](https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace)), expected at `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (used by `plot/plot_mesurement_study.ipynb`).
+- KuaiRand-27K source data ([https://github.com/chongminggao/KuaiRand](https://github.com/chongminggao/KuaiRand)), expected at `algorithms/data/KuaiRand-27K/` (used by `algorithms/data/get_video_duration_video_ret.ipynb`, which reads `KuaiRand-27K/log_standard_4_08_to_4_21_27k_part1.csv` and `part2.csv` when run from `algorithms/data/`).
+- The original `NewFile-HighDensity-4G.txt` network trace ([https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace](https://github.com/Zhang-Guanghui-Nick/-TCPtrace/releases/tag/TCP-trace)), expected at `algorithms/data/network_traces/NewFile-HighDensity-4G.txt` (used by `plot/plot_mesurement_study.ipynb`; this large file is kept locally at its original path and is not committed to GitHub).
 - `algorithms/data/playback.txt` and `algorithms/data/download.txt` (used by `plot/plot_mesurement_study.ipynb`).
+
+Generated test/training datasets (`dataset_2s_train/`, `dataset_2s_test/`, `random_sampled_video/`, `sampled_traces_for_train/`, `sampled_traces_for_test/`), experience pools, trained models and virtual-environment files are ignored by `.gitignore` and are intended to be generated or kept locally.
 
 Prepare these resources according to the paths expected by the corresponding scripts before running the experiments.
 

@@ -1,3 +1,4 @@
+import argparse
 import os
 import random
 import shutil
@@ -17,17 +18,30 @@ with open(video_info_file, 'r') as f:
         info = line.split(',')
         video_name2duration[info[1]] = info[2]
 
-dataset_size = 100
-user_num = 1
-dataset_dir = './dataset/'
+parser = argparse.ArgumentParser()
+parser.add_argument('--dataset_dir', type=str, default='./dataset/')
+parser.add_argument('--seed', type=int, default=77)
+parser.add_argument('--dataset_size', type=int, default=100)
+parser.add_argument('--user_num', type=int, default=5)
+args = parser.parse_args()
 
-seed_ = 77
+dataset_size = args.dataset_size
+user_num = args.user_num
+dataset_dir = args.dataset_dir.rstrip('/') + '/'
+
+seed_ = args.seed
 # 44 for test; 77 for train; 42 for dataset
 np.random.seed(seed_)
 
 random.seed(seed_)
 
-video_names = video_name2duration.keys()
+video_names = []
+for video_name in video_name2duration.keys():
+    with open(user_view_duration_dir + video_name, 'r') as f:
+        has_positive_play_time = any(float(line) > 0. for line in f if line.strip())
+    switch_prob = np.loadtxt(user_switch_prob_dir + video_name, ndmin=1)
+    if has_positive_play_time and np.sum(switch_prob) > 0:
+        video_names.append(video_name)
 
 videos = random.sample(video_names, dataset_size)
 
@@ -82,24 +96,27 @@ for view_duration_file_name in os.listdir(dataset_view_duration_dir):
                 view_durations.append(float(line))
     view_duration_video[int(view_duration_file_name.split('_')[0])] = view_durations
 
-# seed_for_sample = np.random.randint(10000, size=(1001, 1))
-# for j in range(user_num):
-#     np.random.seed(seed_for_sample[j])
-#     seeds = np.random.randint(10000, size=(dataset_size, 2))  # reset the sample random seeds
-#
-#     sampled_user_j = dataset_dir + 'sample_user' + '/user_' + str(j) + '.txt'
-#
-#     with open(sampled_user_j, 'w') as f:
-#         for video in range(dataset_size):
-#
-#             seed = seeds[video]
-#             random.seed(seed[0])
-#
-#             # video_duration = float(video_name2duration[videos[video]])
-#
-#             view_durations = view_duration_video[video]
-#             sample_playback_duration = random.sample(view_durations, 1)[0]
-#
-#             f.write(str(sample_playback_duration) + '\n')
-#             # print(sample_playback_duration)
+seed_for_sample = np.random.randint(10000, size=(1001, 1))
+for j in range(user_num):
+    np.random.seed(seed_for_sample[j])
+    seeds = np.random.randint(10000, size=(dataset_size, 2))  # reset the sample random seeds
+
+    sampled_user_j = dataset_dir + 'sample_user' + '/user_' + str(j) + '.txt'
+
+    with open(sampled_user_j, 'w') as f:
+        for video in range(dataset_size):
+
+            seed = seeds[video]
+            random.seed(int(seed[0]))
+
+            # video_duration = float(video_name2duration[videos[video]])
+
+            view_durations = view_duration_video[video]
+            if view_durations:
+                sample_playback_duration = random.sample(view_durations, 1)[0]
+            else:
+                sample_playback_duration = 1.0
+
+            f.write(str(sample_playback_duration) + '\n')
+            # print(sample_playback_duration)
 

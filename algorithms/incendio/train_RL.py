@@ -1,15 +1,17 @@
 import sys, os
 import time
 
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
+
 import torch
 from torch.distributions import Categorical
 
 from Incendio_model import BM_Actor, BA_Actor, Critic, Trainer_RL
 from replay_buffer import ReplayBuffer
-from run_incendio import test_user_samples
 from simulator import controller as env, short_video_load_trace
 
-sys.path.append('./simulator/')
 import argparse
 import random
 import numpy as np
@@ -39,7 +41,7 @@ parser.add_argument("--set_adam_eps", type=float, default=True, help="Trick 9: s
 parser.add_argument("--use_lr_decay", type=float, default=False, help="")
 
 
-parser.add_argument('--trace', type=str, default='sampled_4G_train', help='The network trace you are testing (fixed, high, low, medium, middle)')
+parser.add_argument('--trace', type=str, default='sampled_traces_for_train', help='The network trace you are testing (fixed, high, low, medium, middle)')
 
 parser.add_argument('--dataset_dir', type=str, default='../data/dataset_2s_train/', help='Is testing quickstart')
 parser.add_argument('--chunklength', type=float, default=2000., help='')
@@ -85,8 +87,8 @@ def test_model(epoch):
         dataset_dir = '../data/dataset_2s_test'
         chunklength = 2000.
 
-        os.system(f'python run_incendio.py '
-                  f'--trace sampled_4G '
+        os.system(f'{sys.executable} run_incendio.py '
+                  f'--trace sampled_traces_for_test '
                   f'--dataset_dir {dataset_dir} '
                   f'--epoch {epoch} '
                   f'--chunklength {chunklength} '
@@ -681,6 +683,10 @@ def main(args):
         work_agents[i].start()
     # wait unit training is done
     coordinator.join()
+    for work_agent_process in work_agents:
+        if work_agent_process.is_alive():
+            work_agent_process.terminate()
+        work_agent_process.join()
 
 
 if __name__ == '__main__':

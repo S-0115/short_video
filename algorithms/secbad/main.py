@@ -1,5 +1,12 @@
 import argparse
+import os
+import sys
 import warnings
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
+
 import numpy as np
 import torch
 from environments.short_video_streaming.short_video import short_video_env

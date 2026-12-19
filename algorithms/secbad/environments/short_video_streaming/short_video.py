@@ -6,9 +6,9 @@ import numpy as np
 import torch
 
 # print(sys.path)
-sys.path.append('/home/dell/Xinyu/Code/PDAS_Incendio/')
-sys.path.append('/data/xinyu/pdas/')
-sys.path.append('/mnt/mydisk/xinyu/secbad/')
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
 from simulator import controller as env, short_video_load_trace
 
 

@@ -1,7 +1,8 @@
 import math
 import sys, os
-sys.path.append('/home/dell/Xinyu/Code/PDAS_Incendio/')
-sys.path.append('/data/xinyu/pdas/')
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
 import argparse
 import numpy as np
 from simulator import controller as env, short_video_load_trace
@@ -48,6 +49,10 @@ def test(trace_id, user_sample_id, swipe_trace_user_i, network=None):
 
     # 算法决策  第一次
     download_video_id, bit_rate, sleep_time = solution.run(0, 0, 0, False, 0, net_env.players, True)  # take the first step
+
+    # 相关性能指标统计 初始化
+    # 带宽浪费
+    sum_wasted_bytes = 0
 
     # QoE及其组成
     QoE = 0
@@ -235,6 +240,7 @@ def test_all_traces(trace, user_sample_id, f_performance):
     avg_0 = np.zeros(5)
     avg_1 = np.zeros(5)
     avg_all = np.zeros(5)
+    S_all = 0
 
     # 网络轨迹
     cooked_trace_folder = '../data/network_traces/' + trace + '/'

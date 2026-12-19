@@ -1,0 +1,17 @@
+NewFile-HighDensity-4G.txt
+KuaiRand-27K/
+dataset/
+random_sampled_video/
+sampled_traces_for_train/
+sampled_traces_for_test/
+
+.venv/
+__pycache__/
+*.pyc
+dataset_2s_train/
+dataset_2s_test/
+exp_pool_*/
+model_*/
+*.pt
+log_download_bitrate/
+logs/

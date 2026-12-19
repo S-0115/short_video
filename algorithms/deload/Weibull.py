@@ -29,7 +29,7 @@ def compute_weibull_params(x):
 if __name__ == '__main__':
     # 根据视频所有的观看时长数据计算对应视频的用户观看时长的weibull分布
 
-    dataset_dir = '../data/dataset'
+    dataset_dir = '../data/dataset_2s_train'
 
     video_names_file = dataset_dir + '/video_names.csv'
 

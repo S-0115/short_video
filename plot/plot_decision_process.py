@@ -1,7 +1,8 @@
 import os
 import sys
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PLOT_DIR = os.path.dirname(os.path.abspath(__file__))
+BASE_DIR = os.path.dirname(PLOT_DIR)
 sys.path.insert(0, BASE_DIR)
 
 import matplotlib.pyplot as plt
@@ -298,17 +299,14 @@ def plot_res(time, play_video_id, download_video_id, bit_rate, sleep_time, delay
     plt.savefig('./plot_decision_process.svg')
     plt.show()
 
-user_id = 0
-dataset = 'dataset'
-log_dir = os.path.join(BASE_DIR, 'algorithms', 'pdas', 'logs')
+PLOT_DATA_DIR = os.path.join(PLOT_DIR, 'plot_data', 'plot_decision_process')
 
 network_dataset = 'sampled_traces_for_test'
 
 # network trace id 35 stime 2954
 network_trace_id = 35
 # 27 2960
-data_path = os.path.join(log_dir, dataset, 'user_' + str(user_id), network_dataset + '_' + str(network_trace_id))
-# data_path = log_dir + dataset + '/user_' + str(user_id) + '/' + 'trace_for_exp3_14'
+data_path = os.path.join(PLOT_DATA_DIR, network_dataset + '_' + str(network_trace_id))
 time, play_video_id, download_video_id, bit_rate, sleep_time, delay, rebuf, swipe, buffer, throughput = load_data(data_path)
 
 # 2324 2950 1907 #2946
@@ -316,7 +314,7 @@ stime = 2956
 time, play_video_id, download_video_id, bit_rate, sleep_time, delay, rebuf, swipe, buffer, throughput = cut_data_by_time(time, play_video_id, download_video_id, bit_rate,
                                                                                       sleep_time, delay, rebuf, swipe, buffer, throughput, stime=stime, time_len=80)
 
-network_path = os.path.join(BASE_DIR, 'algorithms', 'data', 'network_traces', network_dataset, str(network_trace_id))
+network_path = os.path.join(PLOT_DATA_DIR, str(network_trace_id))
 time_throughput, real_throughput = load_network_trace(network_path)
 
 time_throughput = np.array(time_throughput)[stime: stime + 100]

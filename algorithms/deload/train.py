@@ -27,7 +27,7 @@ parser.add_argument("--gamma", type=float, default=1., help="Discount factor")
 parser.add_argument("--K_epochs", type=int, default=2, help="GAE parameter")
 
 
-parser.add_argument('--trace', type=str, default='sampled_4G_train', help='The network trace used for train')
+parser.add_argument('--trace', type=str, default='sampled_traces_for_train', help='The network trace used for train')
 
 parser.add_argument('--dataset_dir', type=str, default='../data/dataset_2s_train/', help='Is testing quickstart')
 parser.add_argument('--chunklength', type=float, default=2000., help='')
@@ -73,8 +73,8 @@ def test_model(epoch):
         dataset_dir = '../data/dataset_2s_test'
         chunklength = 2000.
 
-        os.system(f'python run_deload.py '
-                  f'--trace sampled_4G '
+        os.system(f'{sys.executable} run_deload.py '
+                  f'--trace sampled_traces_for_test '
                   f'--dataset_dir {dataset_dir} '
                   f'--epoch {epoch} '
                   f'--chunklength {chunklength} ')
@@ -741,6 +741,10 @@ def main(args):
         work_agents[i].start()
     # wait unit training is done
     coordinator.join()
+    for work_agent_process in work_agents:
+        if work_agent_process.is_alive():
+            work_agent_process.terminate()
+        work_agent_process.join()
 
 
 if __name__ == '__main__':

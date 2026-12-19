@@ -3,9 +3,9 @@ import sys, os
 
 import torch
 
-sys.path.append('./simulator/')
-sys.path.append('/home/dell/Xinyu/Code/PDAS_Incendio/')
-sys.path.append('/data/xinyu/pdas/')
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+if PROJECT_ROOT not in sys.path:
+    sys.path.append(PROJECT_ROOT)
 import argparse
 import random
 import numpy as np

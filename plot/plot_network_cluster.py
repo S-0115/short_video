@@ -22,8 +22,8 @@ plt.rcParams.update({
 plt.rcParams['font.sans-serif'] = ['SimHei']
 plt.rcParams['axes.unicode_minus'] = False
 
-BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CT_DATA_DIR = os.path.join(BASE_DIR, 'algorithms', 'secbad', 'logs', 'secbad_test', 'logs_short_video_env', 'dataset', 'user_0')
+PLOT_DIR = os.path.dirname(os.path.abspath(__file__))
+CT_DATA_DIR = os.path.join(PLOT_DIR, 'plot_data', 'plot_network_cluster')
 
 
 # --- 模拟数据准备 (请替换为你实验中提取的真实数据) ---

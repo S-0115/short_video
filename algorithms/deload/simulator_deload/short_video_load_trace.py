@@ -1,7 +1,7 @@
 import os
 
 
-COOKED_TRACE_FOLDER = '../algorithms/data/network_traces/sampled_4G/'
+COOKED_TRACE_FOLDER = '../algorithms/data/network_traces/sampled_traces_for_test/'
 BW_ADJUST_PARA = 1
 
 

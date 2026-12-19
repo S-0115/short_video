@@ -18,10 +18,10 @@ def get_args(rest_args):
     parser.add_argument('--dataset_path_test', default='../data/dataset_2s_test/',
                         help="dataset path for testing")
 
-    parser.add_argument('--network_traces_path', default='../data/network_traces/sampled_4G_train/',
+    parser.add_argument('--network_traces_path', default='../data/network_traces/sampled_traces_for_train/',
                         help="network traces path for train")
 
-    parser.add_argument('--network_traces_path_test', default='../data/network_traces/sampled_4G/',
+    parser.add_argument('--network_traces_path_test', default='../data/network_traces/sampled_traces_for_test/',
                         help="network traces path for train")
 
     parser.add_argument('--chunklength', default=2000.,
@@ -47,7 +47,7 @@ def get_args(rest_args):
 
     # --- POLICY ---
     # RL algorithm
-    parser.add_argument('--policy', type=str, default='dqn',
+    parser.add_argument('--policy', type=str, default='ppo',
                         help='choose: '
                              'a2c'
                              'ppo'
